@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Балтийское море — 25 фактов</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-top: #071d33;
+      --page-bottom: #041426;
+      --page-glow: #0b3653;
+      --text: #eaf8ff;
+      --fact-text: #e5f4fb;
+      --muted: #a8c5d7;
+      --accent: #61dafb;
+      --card-bg: rgba(9, 37, 60, 0.78);
+      --card-hover: rgba(5, 29, 55, 0.96);
+      --card-border: rgba(159, 224, 255, 0.16);
+      --button-bg: rgba(15, 55, 82, 0.75);
+      --button-hover: rgba(26, 84, 117, 0.9);
+      --text-glow: rgba(19, 112, 190, 0.72);
+    }
+
+    body.light-theme {
+      color-scheme: light;
+      --page-top: #d8f3ff;
+      --page-bottom: #eefaff;
+      --page-glow: #b5e5f6;
+      --text: #102f46;
+      --fact-text: #173b53;
+      --muted: #4d7186;
+      --accent: #087da5;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-hover: rgba(220, 242, 255, 0.97);
+      --card-border: rgba(31, 107, 145, 0.22);
+      --button-bg: rgba(208, 236, 249, 0.9);
+      --button-hover: rgba(177, 222, 243, 0.98);
+      --text-glow: rgba(0, 107, 173, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 100%, var(--page-glow) 0%, transparent 55%),
+        linear-gradient(150deg, var(--page-top), var(--page-bottom) 70%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background 350ms ease, color 350ms ease;
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -90px;
+      display: block;
+      border: 1px solid rgba(143, 222, 255, 0.48);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 30% 25%,
+        rgba(220, 249, 255, 0.3),
+        rgba(62, 166, 220, 0.05) 68%
+      );
+      box-shadow: inset 0 0 12px rgba(174, 236, 255, 0.14);
+      animation-name: rise, drift;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      will-change: transform;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-115vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        margin-left: 0;
+      }
+      50% {
+        margin-left: 22px;
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 40px 20px;
+    }
+
+    .layout {
+      width: min(900px, 100%);
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 600px;
+      margin: 14px 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .theme-toggle {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--button-bg);
+      font: inherit;
+      cursor: pointer;
+      transition:
+        background 200ms ease,
+        transform 200ms ease,
+        box-shadow 200ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      background: var(--button-hover);
+box-shadow: 0 0 18px var(--text-glow);
+    }
+
+    .card {
+      min-height: 360px;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      background: var(--card-bg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease,
+        background-color 350ms ease,
+        box-shadow 350ms ease,
+        border-color 350ms ease;
+    }
+
+    .card:hover {
+      background-color: var(--card-hover);
+      border-color: rgba(75, 171, 225, 0.5);
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.25),
+        0 0 32px rgba(14, 91, 151, 0.25);
+    }
+
+    .card.changing {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .slide-label {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .facts {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: fact;
+    }
+
+    .facts li {
+      position: relative;
+      padding-left: 44px;
+      color: var(--fact-text);
+      line-height: 1.55;
+      counter-increment: fact;
+      transition:
+        color 220ms ease,
+        transform 220ms ease,
+        text-shadow 220ms ease;
+    }
+
+    .facts li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid rgba(97, 218, 251, 0.45);
+      border-radius: 50%;
+      color: var(--accent);
+      content: counter(fact);
+      font-size: 0.8rem;
+      transition:
+        background 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease;
+    }
+
+    /* Текст мягко сдвигается и подсвечивается при наведении */
+    h1,
+    .eyebrow,
+    .intro,
+    .slide-label,
+    .facts li {
+      transition:
+        color 220ms ease,
+        transform 220ms ease,
+        text-shadow 220ms ease;
+    }
+
+    h1:hover,
+    .eyebrow:hover,
+    .intro:hover,
+    .slide-label:hover,
+    .facts li:hover {
+      color: var(--accent);
+      text-shadow: 0 0 14px var(--text-glow);
+      transform: translateX(5px);
+    }
+
+    .facts li:hover::before {
+      transform: scale(1.1);
+      background: rgba(25, 112, 166, 0.22);
+      box-shadow: 0 0 14px var(--text-glow);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--button-bg);
+      font: inherit;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      background: var(--button-hover);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      min-height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(125, 170, 195, 0.45);
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .dot.active {
+      transform: scale(1.25);
+      background: var(--accent);
+    }
+
+    .counter {
+      min-width: 78px;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 540px) {
+      .top-row {
+        align-items: flex-start;
+      }
+
+      .theme-toggle {
+        padding: 0 12px;
+        font-size: 0.85rem;
+      }
+
+      .controls {
+        flex-wrap: wrap;
+      }
+
+      .dots {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+.card {
+        min-height: 420px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+  <main>
+    <div class="layout">
+      <div class="top-row">
+        <div>
+          <p class="eyebrow">Море открытий</p>
+          <h1>Балтийское море</h1>
+        </div>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Переключить тему"
+        >
+          ☀️ Светлая тема
+        </button>
+      </div>
+
+      <p class="intro">
+        Путешествие по истории, природе и географии одного из самых необычных
+        морей Европы.
+      </p>
+
+      <section class="card" id="card" aria-live="polite">
+        <p class="slide-label" id="slideLabel"></p>
+        <ol class="facts" id="facts"></ol>
+      </section>
+
+      <nav class="controls" aria-label="Управление слайдами">
+        <div class="buttons">
+          <button class="nav-button" id="prev" type="button">← Назад</button>
+          <button class="nav-button" id="next" type="button">Далее →</button>
+        </div>
+
+        <div class="dots" id="dots" aria-label="Выбрать слайд"></div>
+        <span class="counter" id="counter"></span>
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        title: "География и размеры",
+        facts: [
+          "Балтийское море расположено в Северной Европе и соединяется с Северным морем через Датские проливы.",
+          "Его площадь — около 377 тысяч км², если учитывать проливы.",
+          "Берега моря омывают девять стран: Данию, Германию, Польшу, Россию, Литву, Латвию, Эстонию, Финляндию и Швецию.",
+          "Крупные заливы Балтики — Ботнический, Финский и Рижский.",
+          "Крупнейший остров Балтийского моря — шведский Готланд."
+        ]
+      },
+      {
+        title: "Вода и глубины",
+        facts: [
+          "Балтийское море — солоноватоводное: его вода менее солёная, чем вода океана.",
+          "Реки и осадки приносят в море много пресной воды, а обмен с океаном ограничен узкими проливами.",
+          "Самая большая глубина — около 459 метров; она находится в Ландсортской впадине.",
+          "Из-за небольшой солёности некоторые морские и пресноводные виды могут жить здесь рядом.",
+          "В северных и восточных районах зимой местами образуется лёд."
+        ]
+      },
+      {
+        title: "История и названия",
+        facts: [
+          "В эпоху викингов море называли Варяжским морем.",
+          "Балтика была важной частью торговых путей средневекового Ганзейского союза.",
+          "Название «Балтийское море» известно в европейских источниках со Средних веков.",
+          "На морском дне сохранились затонувшие суда разных эпох, в том числе деревянные корабли.",
+          "Холодная вода и низкая солёность во многих районах замедляют разрушение некоторых затонувших объектов."
+        ]
+      },
+      {
+        title: "Жизнь в море",
+        facts: [
+          "В Балтийском море встречаются тюлени: серый тюлень, кольчатая нерпа и обыкновенный тюлень.",
+          "В его водах живут сельдь, треска, шпрот и многие другие виды рыб.",
+          "Балтийская морская свинья — небольшое морское млекопитающее, которому угрожает исчезновение.",
+          "В прибрежных районах и на островах останавливаются перелётные птицы.",
+          "Морские луга и водоросли дают укрытие и пищу множеству организмов."
+        ]
+      },
+      {
+        title: "Природа и забота",
+        facts: [
+          "Балтийское море считается особенно уязвимым к загрязнению из-за медленного водообмена.",
+          "Избыток питательных веществ с суши может вызывать цветение водорослей и нехватку кислорода.",
+"На дне некоторых районов есть зоны с очень низким содержанием кислорода.",
+          "Страны региона совместно наблюдают за состоянием моря и работают над его охраной.",
+          "Сокращать загрязнение помогают очистка сточных вод, бережное сельское хозяйство и уменьшение пластиковых отходов."
+        ]
+      }
+    ];
+
+    const card = document.getElementById("card");
+    const slideLabel = document.getElementById("slideLabel");
+    const factsList = document.getElementById("facts");
+    const counter = document.getElementById("counter");
+    const dotsContainer = document.getElementById("dots");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let currentSlide = 0;
+
+    function renderSlide() {
+      card.classList.add("changing");
+
+      window.setTimeout(() => {
+        const slide = slides[currentSlide];
+        slideLabel.textContent = `Слайд ${currentSlide + 1} · ${slide.title}`;
+        factsList.replaceChildren();
+
+        slide.facts.forEach((fact) => {
+          const item = document.createElement("li");
+          item.textContent = fact;
+          factsList.appendChild(item);
+        });
+
+        counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+        [...dotsContainer.children].forEach((dot, index) => {
+          dot.classList.toggle("active", index === currentSlide);
+          dot.setAttribute(
+            "aria-current",
+            index === currentSlide ? "true" : "false"
+          );
+        });
+
+        card.classList.remove("changing");
+      }, 180);
+    }
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot";
+      dot.setAttribute("aria-label", `Перейти к слайду ${index + 1}`);
+
+      dot.addEventListener("click", () => {
+        currentSlide = index;
+        renderSlide();
+      });
+
+      dotsContainer.appendChild(dot);
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+
+    document.getElementById("next").addEventListener("click", () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      renderSlide();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-theme");
+      themeToggle.textContent = isLight ? "🌙 Тёмная тема" : "☀️ Светлая тема";
+      themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Включить тёмную тему" : "Включить светлую тему"
+      );
+    });
+
+    // Создаём пузырьки разных размеров и с разной скоростью движения.
+    const bubbles = document.getElementById("bubbles");
+
+    for (let i = 0; i < 28; i++) {
+      const bubble = document.createElement("span");
+      const size = 8 + Math.random() * 38;
+      const riseDuration = 12 + Math.random() * 20;
+      const driftDuration = 3 + Math.random() * 5;
+
+      bubble.className = "bubble";
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.animationDuration =
+        `${riseDuration}s, ${driftDuration}s`;
+      bubble.style.animationDelay =
+        `${-Math.random() * riseDuration}s, ${-Math.random() * driftDuration}s`;
+
+      bubbles.appendChild(bubble);
+    }
+
+    renderSlide();
+  </script>
+</body>
+</html>
